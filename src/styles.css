@@ -1,0 +1,574 @@
+/* Custom Styles for NayePankh Foundation */
+
+* {
+    scroll-behavior: smooth;
+}
+
+/* ============================================
+   Dark Mode Styles
+   ============================================ */
+:root {
+    color-scheme: light dark;
+}
+
+html.dark {
+    color-scheme: dark;
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideOutUp {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(59, 130, 246, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.6s ease-out forwards;
+}
+
+.slide-in-right {
+    animation: slideInRight 0.6s ease-out forwards;
+}
+
+.scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+}
+
+.bounce {
+    animation: bounce 1s ease-in-out;
+}
+
+.pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.glow {
+    animation: glow 2s ease-in-out infinite;
+}
+
+/* ============================================
+   Card & Hover Effects
+   ============================================ */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Dark mode hover effect */
+html.dark .card-hover:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================
+   Button Styles
+   ============================================ */
+button {
+    transition: all 0.3s ease;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* ============================================
+   Form Inputs
+   ============================================ */
+input:focus,
+select:focus,
+textarea:focus {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* ============================================
+   Scrollbar Styling
+   ============================================ */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+html.dark ::-webkit-scrollbar-track {
+    background: #1f2937;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #3b82f6;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #1e40af;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+    background: #1e40af;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background: #3b82f6;
+}
+
+/* ============================================
+   Responsive Typography
+   ============================================ */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.25rem;
+    }
+    
+    h2 {
+        font-size: 1.875rem;
+    }
+    
+    p {
+        font-size: 1rem;
+    }
+}
+
+/* ============================================
+   Notification Styles
+   ============================================ */
+.success-message {
+    background-color: #d1fae5;
+    color: #065f46;
+    padding: 16px;
+    border-radius: 8px;
+    border-left: 4px solid #10b981;
+    margin-bottom: 16px;
+}
+
+html.dark .success-message {
+    background-color: #064e3b;
+    color: #d1fae5;
+    border-left-color: #10b981;
+}
+
+.error-message {
+    background-color: #fee2e2;
+    color: #7f1d1d;
+    padding: 16px;
+    border-radius: 8px;
+    border-left: 4px solid #ef4444;
+    margin-bottom: 16px;
+}
+
+html.dark .error-message {
+    background-color: #7f1d1d;
+    color: #fee2e2;
+    border-left-color: #ef4444;
+}
+
+/* ============================================
+   Loading Animation
+   ============================================ */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(59, 130, 246, 0.3);
+    border-radius: 50%;
+    border-top-color: #3b82f6;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   Donation Amount Selection
+   ============================================ */
+.donation-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.donation-btn.active {
+    background-color: #dbeafe;
+    border-color: #3b82f6;
+    transform: scale(1.05);
+}
+
+html.dark .donation-btn.active {
+    background-color: #1e3a8a;
+    border-color: #3b82f6;
+}
+
+/* ============================================
+   Hero Section Enhancement
+   ============================================ */
+.hero-text {
+    background: linear-gradient(135deg, #3b82f6 0%, #14b8a6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ============================================
+   Service Card Animation
+   ============================================ */
+.service-card {
+    position: relative;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #3b82f6, #14b8a6);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* ============================================
+   Team Member Animation
+   ============================================ */
+.team-member {
+    perspective: 1000px;
+}
+
+.team-member-avatar {
+    transition: transform 0.3s ease;
+}
+
+.team-member:hover .team-member-avatar {
+    transform: rotateY(10deg);
+}
+
+/* ============================================
+   Mobile Navigation
+   ============================================ */
+#mobileMenu {
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   FAQ Styles
+   ============================================ */
+[data-faq-item] {
+    transition: all 0.3s ease;
+}
+
+[data-faq-item].active [data-faq-answer] {
+    max-height: 500px;
+}
+
+[data-faq-answer] {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+/* ============================================
+   Testimonial Carousel
+   ============================================ */
+[data-testimonial] {
+    transition: all 0.5s ease;
+}
+
+[data-testimonial].hidden {
+    display: none;
+}
+
+[data-testimonial-dot] {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+@media print {
+    nav,
+    footer,
+    #scrollToTopBtn {
+        display: none;
+    }
+    
+    section {
+        page-break-inside: avoid;
+    }
+}
+
+/* ============================================
+   Accessibility Improvements
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ============================================
+   High Contrast Mode
+   ============================================ */
+@media (prefers-contrast: more) {
+    button,
+    input,
+    select,
+    textarea {
+        border-width: 2px;
+    }
+}
+
+/* ============================================
+   Smooth Transitions
+   ============================================ */
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================
+   Custom Shadows
+   ============================================ */
+.shadow-soft {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+html.dark .shadow-soft {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.shadow-medium {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+html.dark .shadow-medium {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   Gradient Backgrounds
+   ============================================ */
+.gradient-primary {
+    background: linear-gradient(135deg, #3b82f6 0%, #14b8a6 100%);
+}
+
+.gradient-secondary {
+    background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+}
+
+/* ============================================
+   Responsive Grid
+   ============================================ */
+@media (max-width: 640px) {
+    .grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ============================================
+   Button Variants
+   ============================================ */
+.btn-primary {
+    background-color: #3b82f6;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #1e40af;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px rgba(59, 130, 246, 0.3);
+}
+
+.btn-secondary {
+    border: 2px solid #3b82f6;
+    color: #3b82f6;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #dbeafe;
+}
+
+html.dark .btn-secondary:hover {
+    background-color: #1e3a8a;
+}
+
+/* ============================================
+   Stagger Animation
+   ============================================ */
+[data-animate]:nth-child(1) { animation-delay: 0.1s; }
+[data-animate]:nth-child(2) { animation-delay: 0.2s; }
+[data-animate]:nth-child(3) { animation-delay: 0.3s; }
+[data-animate]:nth-child(4) { animation-delay: 0.4s; }
+[data-animate]:nth-child(5) { animation-delay: 0.5s; }
+[data-animate]:nth-child(6) { animation-delay: 0.6s; }
+
+/* ============================================
+   Focus Visible (Accessibility)
+   ============================================ */
+*:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+html.dark *:focus-visible {
+    outline-color: #60a5fa;
+}
+
+/* ============================================
+   Responsive Spacing
+   ============================================ */
+@media (max-width: 640px) {
+    section {
+        padding: 3rem 1rem;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+    section {
+        padding: 4rem 1.5rem;
+    }
+}
+
+@media (min-width: 1025px) {
+    section {
+        padding: 4rem 2rem;
+    }
+}
+

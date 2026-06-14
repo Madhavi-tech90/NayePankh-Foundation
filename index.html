@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NayePankh Foundation - Empowering Lives, Creating Futures</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="src/styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+</head>
+<body class="font-sans text-gray-900 bg-white dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white dark:bg-gray-800 shadow-md z-50 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-teal-500 rounded-full flex items-center justify-center text-white font-bold">NP</div>
+                <span class="text-xl font-bold text-gray-800 dark:text-white">NayePankh</span>
+            </div>
+            
+            <!-- Mobile Menu Button & Dark Mode Toggle -->
+            <div class="flex items-center space-x-4 lg:hidden">
+                <button id="darkModeToggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                    <svg class="w-6 h-6 text-gray-600 dark:text-gray-300 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+                <button id="menuBtn" class="text-gray-600 dark:text-gray-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div id="navMenu" class="hidden lg:flex items-center space-x-6">
+                <a href="#home" class="text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition">Home</a>
+                <a href="#about" class="text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition">About</a>
+                <a href="#services" class="text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition">Services</a>
+                <a href="#impact" class="text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition">Impact</a>
+                <a href="#team" class="text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition">Team</a>
+                <a href="#contact" class="text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition">Contact</a>
+                <button id="darkModeToggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                    <svg class="w-6 h-6 text-gray-600 dark:text-gray-300 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+                <button onclick="scrollToElement('donate')" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">Donate</button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white dark:bg-gray-800 border-t dark:border-gray-700 transition-colors duration-300">
+            <div class="px-4 py-3 space-y-2">
+                <a href="#home" class="block text-gray-600 dark:text-gray-300 hover:text-blue-500 py-2">Home</a>
+                <a href="#about" class="block text-gray-600 dark:text-gray-300 hover:text-blue-500 py-2">About</a>
+                <a href="#services" class="block text-gray-600 dark:text-gray-300 hover:text-blue-500 py-2">Services</a>
+                <a href="#impact" class="block text-gray-600 dark:text-gray-300 hover:text-blue-500 py-2">Impact</a>
+                <a href="#team" class="block text-gray-600 dark:text-gray-300 hover:text-blue-500 py-2">Team</a>
+                <a href="#contact" class="block text-gray-600 dark:text-gray-300 hover:text-blue-500 py-2">Contact</a>
+                <button onclick="scrollToElement('donate')" class="w-full bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">Donate</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-20 bg-gradient-to-r from-blue-50 to-teal-50 dark:from-gray-800 dark:to-gray-700 min-h-screen flex items-center transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 py-12 grid lg:grid-cols-2 gap-8 items-center">
+            <div data-animate>
+                <h1 class="text-5xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 leading-tight">Empowering Lives, Creating Futures</h1>
+                <p class="text-xl text-gray-600 dark:text-gray-300 mb-6">At NayePankh Foundation, we believe in the power of education, compassion, and community to transform lives. Join us in making a difference.</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="scrollToElement('about')" class="bg-blue-500 text-white px-8 py-3 rounded-lg hover:bg-blue-600 transition font-semibold transform hover:scale-105">Learn More</button>
+                    <button onclick="scrollToElement('donate')" class="border-2 border-blue-500 text-blue-500 dark:text-blue-400 px-8 py-3 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-800 transition font-semibold">Donate Now</button>
+                </div>
+            </div>
+            <div class="hidden lg:block">
+                <div class="w-full h-96 bg-gradient-to-br from-blue-400 to-teal-400 rounded-lg shadow-xl flex items-center justify-center transform hover:scale-105 transition">
+                    <div class="text-white text-center">
+                        <svg class="w-32 h-32 mx-auto animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6V4m0 2a2 2 0 100 4V6m0-2a2 2 0 110 4v-2m0 0a2 2 0 110-4m0 4a2 2 0 100-4m6 6v-2m0 2a2 2 0 100 4v-2m0-2a2 2 0 110 4v-2m0 0a2 2 0 110-4m0 4a2 2 0 100-4"></path>
+                        </svg>
+                        <p class="mt-4 text-xl font-semibold">Making an Impact</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white dark:bg-gray-800 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12" data-animate>
+                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">About NayePankh Foundation</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">Our mission is to provide quality education, healthcare, and support to underprivileged communities, helping them build better futures.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-blue-50 dark:bg-gray-700 p-8 rounded-lg hover:shadow-lg transition" data-animate>
+                    <div class="text-4xl font-bold text-blue-500 mb-3" data-counter="1000">1000+</div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Students Helped</h3>
+                    <p class="text-gray-600 dark:text-gray-400">We've provided education and support to over 1000 students across multiple regions.</p>
+                </div>
+                <div class="bg-teal-50 dark:bg-gray-700 p-8 rounded-lg hover:shadow-lg transition" data-animate>
+                    <div class="text-4xl font-bold text-teal-500 mb-3" data-counter="50">50+</div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Programs Running</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Multiple initiatives addressing education, health, and skill development.</p>
+                </div>
+                <div class="bg-green-50 dark:bg-gray-700 p-8 rounded-lg hover:shadow-lg transition" data-animate>
+                    <div class="text-4xl font-bold text-green-500 mb-3" data-counter="5000">5000+</div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Lives Touched</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Impacting communities through various welfare and development programs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Our Services</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-400">Comprehensive support across multiple areas of community development</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md hover:shadow-lg transition transform hover:-translate-y-1" data-animate>
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C6.5 6.253 2 10.998 2 17s4.5 10.747 10 10.747c5.5 0 10-4.998 10-10.747 0-6.002-4.5-10.747-10-10.747z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Education Support</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Scholarships, tutoring programs, and educational resources for underprivileged students.</p>
+                    <a href="#" class="text-blue-500 dark:text-blue-400 font-semibold hover:text-blue-600">Learn More →</a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md hover:shadow-lg transition transform hover:-translate-y-1" data-animate>
+                    <div class="w-16 h-16 bg-teal-100 dark:bg-teal-900 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Healthcare Initiatives</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Medical camps, health awareness programs, and preventive healthcare services.</p>
+                    <a href="#" class="text-blue-500 dark:text-blue-400 font-semibold hover:text-blue-600">Learn More →</a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md hover:shadow-lg transition transform hover:-translate-y-1" data-animate>
+                    <div class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Skill Development</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Vocational training and skill-building programs for employment and empowerment.</p>
+                    <a href="#" class="text-blue-500 dark:text-blue-400 font-semibold hover:text-blue-600">Learn More →</a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md hover:shadow-lg transition transform hover:-translate-y-1" data-animate>
+                    <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Microfinance Support</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Financial assistance and entrepreneurship support for community members.</p>
+                    <a href="#" class="text-blue-500 dark:text-blue-400 font-semibold hover:text-blue-600">Learn More →</a>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md hover:shadow-lg transition transform hover:-translate-y-1" data-animate>
+                    <div class="w-16 h-16 bg-orange-100 dark:bg-orange-900 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4V6m0-2a2 2 0 110 4v-2m0 0a2 2 0 110-4m0 4a2 2 0 100-4m6 6v-2m0 2a2 2 0 100 4v-2m0-2a2 2 0 110 4v-2m0 0a2 2 0 110-4m0 4a2 2 0 100-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Community Events</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Workshops, awareness camps, and community engagement programs.</p>
+                    <a href="#" class="text-blue-500 dark:text-blue-400 font-semibold hover:text-blue-600">Learn More →</a>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md hover:shadow-lg transition transform hover:-translate-y-1" data-animate>
+                    <div class="w-16 h-16 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Disaster Relief</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Emergency aid and rehabilitation support during natural disasters.</p>
+                    <a href="#" class="text-blue-500 dark:text-blue-400 font-semibold hover:text-blue-600">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impact" class="py-16 bg-white dark:bg-gray-800 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Our Impact</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-400">Real numbers, real lives changed</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8" data-stats>
+                <div class="text-center p-8 bg-blue-50 dark:bg-gray-700 rounded-lg" data-animate>
+                    <div class="text-5xl font-bold text-blue-500 mb-2" data-counter="25000">0+</div>
+                    <p class="text-gray-600 dark:text-gray-400">Children Educated</p>
+                </div>
+                <div class="text-center p-8 bg-teal-50 dark:bg-gray-700 rounded-lg" data-animate>
+                    <div class="text-5xl font-bold text-teal-500 mb-2" data-counter="15000">0+</div>
+                    <p class="text-gray-600 dark:text-gray-400">Medical Benefits</p>
+                </div>
+                <div class="text-center p-8 bg-green-50 dark:bg-gray-700 rounded-lg" data-animate>
+                    <div class="text-5xl font-bold text-green-500 mb-2" data-counter="8000">0+</div>
+                    <p class="text-gray-600 dark:text-gray-400">Skills Trained</p>
+                </div>
+                <div class="text-center p-8 bg-purple-50 dark:bg-gray-700 rounded-lg" data-animate>
+                    <div class="text-5xl font-bold text-purple-500 mb-2" data-counter="3500">0+</div>
+                    <p class="text-gray-600 dark:text-gray-400">Families Supported</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Success Stories</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-400">Hear from those whose lives have been transformed</p>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Testimonial 1 -->
+                <div data-testimonial class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg text-center transition-colors duration-300">
+                    <div class="text-yellow-400 text-4xl mb-4">★★★★★</div>
+                    <p class="text-gray-600 dark:text-gray-300 text-lg mb-6">"NayePankh Foundation changed my life completely. With their scholarship support and guidance, I was able to complete my education and secure a job. I'm now supporting my family!"</p>
+                    <div class="flex items-center justify-center space-x-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full"></div>
+                        <div class="text-left">
+                            <p class="font-semibold text-gray-900 dark:text-white">Ramesh Kumar</p>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm">Student, Class of 2022</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div data-testimonial class="hidden bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg text-center transition-colors duration-300">
+                    <div class="text-yellow-400 text-4xl mb-4">★★★★★</div>
+                    <p class="text-gray-600 dark:text-gray-300 text-lg mb-6">"The healthcare initiatives by NayePankh Foundation have brought medical facilities to our village. My daughter received proper treatment through their medical camps."</p>
+                    <div class="flex items-center justify-center space-x-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-teal-400 to-teal-600 rounded-full"></div>
+                        <div class="text-left">
+                            <p class="font-semibold text-gray-900 dark:text-white">Meera Sharma</p>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm">Parent, Beneficiary</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div data-testimonial class="hidden bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg text-center transition-colors duration-300">
+                    <div class="text-yellow-400 text-4xl mb-4">★★★★★</div>
+                    <p class="text-gray-600 dark:text-gray-300 text-lg mb-6">"Through the skill development program, I learned tailoring and now run my own business. NayePankh Foundation gave me the confidence and resources to become self-sufficient."</p>
+                    <div class="flex items-center justify-center space-x-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-green-400 to-green-600 rounded-full"></div>
+                        <div class="text-left">
+                            <p class="font-semibold text-gray-900 dark:text-white">Priya Devi</p>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm">Entrepreneur</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex justify-center items-center space-x-4 mt-8">
+                    <button data-testimonial-prev class="bg-blue-500 text-white p-3 rounded-full hover:bg-blue-600 transition transform hover:scale-110">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </button>
+                    
+                    <div class="flex space-x-2">
+                        <button data-testimonial-dot class="w-3 h-3 rounded-full bg-blue-500 transition"></button>
+                        <button data-testimonial-dot class="w-3 h-3 rounded-full bg-gray-300 transition"></button>
+                        <button data-testimonial-dot class="w-3 h-3 rounded-full bg-gray-300 transition"></button>
+                    </div>
+                    
+                    <button data-testimonial-next class="bg-blue-500 text-white p-3 rounded-full hover:bg-blue-600 transition transform hover:scale-110">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-16 bg-white dark:bg-gray-800 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Our Team</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-400">Dedicated professionals committed to creating positive change</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Team Member 1 -->
+                <div class="text-center team-member" data-animate>
+                    <div class="w-32 h-32 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-4xl font-bold team-member-avatar">SK</div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Sameer Khan</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-3">Founder & Director</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Leading the foundation with vision and compassion</p>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="text-center team-member" data-animate>
+                    <div class="w-32 h-32 bg-gradient-to-br from-teal-400 to-teal-600 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-4xl font-bold team-member-avatar">PM</div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Priya Mishra</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-3">Program Manager</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Oversees all community initiatives and programs</p>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="text-center team-member" data-animate>
+                    <div class="w-32 h-32 bg-gradient-to-br from-green-400 to-green-600 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-4xl font-bold team-member-avatar">RV</div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Raj Verma</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-3">Operations Head</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Ensures smooth execution of all foundation activities</p>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="text-center team-member" data-animate>
+                    <div class="w-32 h-32 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-4xl font-bold team-member-avatar">AP</div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Anjali Patel</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-3">Finance Manager</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Manages funds with transparency and accountability</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Section -->
+    <section id="donate" class="py-16 bg-gradient-to-r from-blue-50 to-teal-50 dark:from-gray-800 dark:to-gray-700 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Make a Difference</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300">Your contribution helps us transform lives and build better futures</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-4 mb-12">
+                <button onclick="setDonationAmount(500)" class="donation-btn p-6 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition border-2 border-transparent hover:border-blue-500 cursor-pointer">
+                    <div class="text-2xl font-bold text-blue-500">₹500</div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">Provide meals</p>
+                </button>
+                <button onclick="setDonationAmount(1000)" class="donation-btn p-6 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition border-2 border-transparent hover:border-blue-500 cursor-pointer">
+                    <div class="text-2xl font-bold text-blue-500">₹1000</div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">One month support</p>
+                </button>
+                <button onclick="setDonationAmount(5000)" class="donation-btn p-6 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition border-2 border-transparent hover:border-blue-500 cursor-pointer">
+                    <div class="text-2xl font-bold text-blue-500">₹5000</div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">One scholarship</p>
+                </button>
+                <button onclick="setDonationAmount(10000)" class="donation-btn p-6 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition border-2 border-transparent hover:border-blue-500 cursor-pointer">
+                    <div class="text-2xl font-bold text-blue-500">₹10000</div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">Full year support</p>
+                </button>
+            </div>
+
+            <form id="donationForm" class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg transition-colors duration-300">
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Full Name</label>
+                        <input type="text" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:border-blue-500" placeholder="Your name">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Email</label>
+                        <input type="email" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:border-blue-500" placeholder="your@email.com">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Phone Number</label>
+                        <input type="tel" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:border-blue-500" placeholder="Your phone number">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Donation Amount (₹)</label>
+                        <input type="number" id="customAmount" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:border-blue-500" placeholder="Enter amount" min="1">
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Message (Optional)</label>
+                    <textarea class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:border-blue-500" rows="4" placeholder="Share your thoughts or dedicate this donation..."></textarea>
+                </div>
+
+                <div class="flex items-center mb-6">
+                    <input type="checkbox" id="newsletter" class="w-4 h-4 text-blue-500">
+                    <label for="newsletter" class="ml-2 text-gray-600 dark:text-gray-400">Keep me updated with foundation news</label>
+                </div>
+
+                <button type="submit" class="w-full bg-blue-500 text-white font-bold py-3 rounded-lg hover:bg-blue-600 transition text-lg">Donate Securely</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Volunteer Section -->
+    <section id="volunteer" class="py-16 bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Become a Volunteer</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-400">Be part of our mission to create lasting change in communities</p>
+            </div>
+
+            <form id="volunteerForm" class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg transition-colors duration-300">
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Full Name</label>
+                        <input type="text" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:border-blue-500" placeholder="Your name">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Email</label>
+                        <input type="email" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:border-blue-500" placeholder="your@email.com">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Phone Number</label>
+                        <input type="tel" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:border-blue-500" placeholder="Your phone number">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Area of Interest</label>
+                        <select required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:border-blue-500">
+                            <option value="">Select an area</option>
+                            <option value="education">Education</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="skills">Skill Development</option>
+                            <option value="community">Community Outreach</option>
+                            <option value="fundraising">Fundraising</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Tell us about yourself</label>
+                    <textarea class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:border-blue-500" rows="4" required placeholder="Your background, skills, and why you want to volunteer..."></textarea>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Availability</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="w-4 h-4 text-blue-500">
+                            <span class="ml-2 text-gray-600 dark:text-gray-400">Weekdays</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="w-4 h-4 text-blue-500">
+                            <span class="ml-2 text-gray-600 dark:text-gray-400">Weekends</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="w-4 h-4 text-blue-500">
+                            <span class="ml-2 text-gray-600 dark:text-gray-400">Flexible</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-blue-500 text-white font-bold py-3 rounded-lg hover:bg-blue-600 transition text-lg">Submit Volunteer Application</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 bg-white dark:bg-gray-800 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-400">Find answers to common questions about our foundation</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div data-faq-item class="bg-gray-50 dark:bg-gray-700 rounded-lg overflow-hidden transition-colors duration-300">
+                    <button data-faq-toggle class="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+                        <span class="font-semibold text-gray-900 dark:text-white text-left">How can I donate to NayePankh Foundation?</span>
+                        <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                        </svg>
+                    </button>
+                    <div data-faq-answer class="max-h-0 overflow-hidden transition-all duration-300">
+                        <div class="px-6 py-4 text-gray-600 dark:text-gray-400 border-t dark:border-gray-600">
+                            You can donate through our website using the donation form, bank transfer, or contact us directly. All donations are tax-deductible and secure.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div data-faq-item class="bg-gray-50 dark:bg-gray-700 rounded-lg overflow-hidden transition-colors duration-300">
+                    <button data-faq-toggle class="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+                        <span class="font-semibold text-gray-900 dark:text-white text-left">What programs do you currently run?</span>
+                        <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                        </svg>
+                    </button>
+                    <div data-faq-answer class="max-h-0 overflow-hidden transition-all duration-300">
+                        <div class="px-6 py-4 text-gray-600 dark:text-gray-400 border-t dark:border-gray-600">
+                            We run 50+ programs including education support, healthcare initiatives, skill development, microfinance, and disaster relief. Visit our Services section for more details.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div data-faq-item class="bg-gray-50 dark:bg-gray-700 rounded-lg overflow-hidden transition-colors duration-300">
+                    <button data-faq-toggle class="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+                        <span class="font-semibold text-gray-900 dark:text-white text-left">How can I volunteer with NayePankh?</span>
+                        <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                        </svg>
+                    </button>
+                    <div data-faq-answer class="max-h-0 overflow-hidden transition-all duration-300">
+                        <div class="px-6 py-4 text-gray-600 dark:text-gray-400 border-t dark:border-gray-600">
+                            Fill out our volunteer form with your details and area of interest. Our team will contact you to discuss opportunities that match your skills and availability.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div data-faq-item class="bg-gray-50 dark:bg-gray-700 rounded-lg overflow-hidden transition-colors duration-300">
+                    <button data-faq-toggle class="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+                        <span class="font-semibold text-gray-900 dark:text-white text-left">Is NayePankh Foundation registered?</span>
+                        <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                        </svg>
+                    </button>
+                    <div data-faq-answer class="max-h-0 overflow-hidden transition-all duration-300">
+                        <div class="px-6 py-4 text-gray-600 dark:text-gray-400 border-t dark:border-gray-600">
+                            Yes, NayePankh Foundation is a registered nonprofit organization with proper certifications and compliance. All donations are tax-deductible under section 80G.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div data-faq-item class="bg-gray-50 dark:bg-gray-700 rounded-lg overflow-hidden transition-colors duration-300">
+                    <button data-faq-toggle class="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+                        <span class="font-semibold text-gray-900 dark:text-white text-left">How are donations used?</span>
+                        <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                        </svg>
+                    </button>
+                    <div data-faq-answer class="max-h-0 overflow-hidden transition-all duration-300">
+                        <div class="px-6 py-4 text-gray-600 dark:text-gray-400 border-t dark:border-gray-600">
+                            Donations are utilized transparently: 70% for programs and services, 20% for administration, and 10% for fundraising. We maintain detailed financial records.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white dark:bg-gray-800 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Get in Touch</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-400">Have questions? We'd love to hear from you</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <!-- Contact Info Card 1 -->
+                <div class="bg-blue-50 dark:bg-gray-700 p-8 rounded-lg text-center transition-colors duration-300" data-animate>
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Location</h3>
+                    <p class="text-gray-600 dark:text-gray-400">123 Community Center Road<br>City, State 12345<br>India</p>
+                </div>
+
+                <!-- Contact Info Card 2 -->
+                <div class="bg-teal-50 dark:bg-gray-700 p-8 rounded-lg text-center transition-colors duration-300" data-animate>
+                    <div class="w-16 h-16 bg-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Email</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        <a href="mailto:info@nayepankh.org" class="hover:text-teal-500 dark:hover:text-teal-400">info@nayepankh.org</a><br>
+                        <a href="mailto:support@nayepankh.org" class="hover:text-teal-500 dark:hover:text-teal-400">support@nayepankh.org</a>
+                    </p>
+                </div>
+
+                <!-- Contact Info Card 3 -->
+                <div class="bg-green-50 dark:bg-gray-700 p-8 rounded-lg text-center transition-colors duration-300" data-animate>
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Phone</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        <a href="tel:+919876543210" class="hover:text-green-500 dark:hover:text-green-400">+91 98765 43210</a><br>
+                        <a href="tel:+919876543211" class="hover:text-green-500 dark:hover:text-green-400">+91 98765 43211</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <form id="contactForm" class="max-w-2xl mx-auto bg-gray-50 dark:bg-gray-700 p-8 rounded-lg transition-colors duration-300">
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Full Name</label>
+                        <input type="text" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-600 dark:text-white rounded-lg focus:outline-none focus:border-blue-500" placeholder="Your name">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Email</label>
+                        <input type="email" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-600 dark:text-white rounded-lg focus:outline-none focus:border-blue-500" placeholder="your@email.com">
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Subject</label>
+                    <input type="text" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-600 dark:text-white rounded-lg focus:outline-none focus:border-blue-500" placeholder="How can we help?">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Message</label>
+                    <textarea class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-600 dark:text-white rounded-lg focus:outline-none focus:border-blue-500" rows="5" required placeholder="Your message..."></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-blue-500 text-white font-bold py-3 rounded-lg hover:bg-blue-600 transition">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 dark:bg-black text-white py-12 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-teal-500 rounded-full flex items-center justify-center font-bold">NP</div>
+                        <span class="text-xl font-bold">NayePankh</span>
+                    </div>
+                    <p class="text-gray-400">Empowering lives, creating futures, one community at a time.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#about" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#services" class="hover:text-white transition">Services</a></li>
+                        <li><a href="#impact" class="hover:text-white transition">Impact</a></li>
+                        <li><a href="#team" class="hover:text-white transition">Team</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#donate" class="hover:text-white transition">Donate</a></li>
+                        <li><a href="#volunteer" class="hover:text-white transition">Volunteer</a></li>
+                        <li><a href="#faq" class="hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center hover:bg-blue-600 transition transform hover:scale-110">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M8.29 20v-7.21H5.413V9.885h2.877V7.171c0-2.869 1.751-4.433 4.312-4.433 1.228 0 2.285.091 2.592.132v3.007h-1.78c-1.396 0-1.666.663-1.666 1.635v2.142h3.332l-4.34 2.904V20H8.29z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-blue-400 rounded-full flex items-center justify-center hover:bg-blue-500 transition transform hover:scale-110">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M6.29 18.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0020 3.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 01.8 7.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 010 16.407a11.616 11.616 0 006.29 1.84"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center hover:bg-red-600 transition transform hover:scale-110">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 NayePankh Foundation. All rights reserved. | Empowering Communities, Transforming Lives</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTopBtn" class="hidden fixed bottom-8 right-8 bg-blue-500 text-white p-3 rounded-full hover:bg-blue-600 transition transform hover:scale-110 shadow-lg z-40" aria-label="Scroll to top">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+        </svg>
+    </button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

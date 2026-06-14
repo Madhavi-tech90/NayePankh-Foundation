@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Uploads
+uploads/
+public/uploads/
+
+# Cache
+.eslintcache
+.cache
+
+# Build
+dist/
+build/
+
+# Database
+*.sqlite
+*.db
+
+# Testing
+coverage/
+.nyc_output
+
+# Misc
+.DS_Store
+.npm
+.node_repl_history
+package-lock.json
+yarn.lock
